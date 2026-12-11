@@ -38,6 +38,7 @@
 #include <meta/Index.h>
 #include "Application.h"
 #include "launch/steps/PrintServers.h"
+#include "minecraft/PackProfile.h"
 #include "minecraft/auth/AccountData.h"
 #include "minecraft/auth/AccountList.h"
 #include "settings/MissingYggdrasilAgentBehavior.h"
@@ -56,6 +57,7 @@
 #include <QPushButton>
 #include <QSet>
 #include <QUrl>
+#include <stdexcept>
 #include <utility>
 
 #include "BuildConfig.h"
@@ -170,7 +172,7 @@ LaunchDecision LaunchController::decideLaunchMode()
     if (state == AccountState::Working) {
         // refresh is in progress, we need to wait for it to finish to proceed.
         ProgressDialog progDialog(m_parentWidget);
-        progDialog.setSkipButton(true, tr("Abort"));
+        progDialog.showSkipButton();
 
         // TODO: this relies on tasks' synchronous signal dispatching nature
         // TODO: meaning currentTask can't complete and become null while this code is running
@@ -420,7 +422,7 @@ void LaunchController::launchInstance()
                         break;
 
                     ProgressDialog loadDialog(m_parentWidget);
-                    loadDialog.setSkipButton(true, tr("Skip"));
+                    loadDialog.showSkipButton(tr("Skip"));
                     auto loadTask = vlist->getLoadTask();
                     loadDialog.execWithTask(loadTask.get());
 
@@ -434,7 +436,7 @@ void LaunchController::launchInstance()
                     auto current = inst->getPackProfile()->getComponentVersion(agent.uid);
                     if (recommended->descriptor() != current)
                         inst->getPackProfile()->setComponentVersion(agent.uid, recommended->descriptor());
-                } catch (const Exception&) {
+                } catch (const std::exception&) {
                 }
                 break;
             }
@@ -505,26 +507,26 @@ void LaunchController::launchInstance()
                 try {
                     auto vlist = APPLICATION->metadataIndex()->get("org.unmojang.loki");
                     if (!vlist) {
-                        throw Exception(tr("No Loki versions available."));
+                        throw std::runtime_error(tr("No Loki versions available.").toStdString());
                     }
 
                     ProgressDialog loadDialog(m_parentWidget);
-                    loadDialog.setSkipButton(true, tr("Abort"));
+                    loadDialog.showSkipButton(tr("Abort"));
                     auto loadTask = vlist->getLoadTask();
                     loadDialog.execWithTask(loadTask.get());
 
                     if (!loadTask->wasSuccessful()) {
-                        throw Exception(tr("Failed to load Loki versions."));
+                        throw std::runtime_error(tr("Failed to load Loki versions.").toStdString());
                     }
 
                     auto recommended = vlist->getRecommended();
                     if (recommended == nullptr) {
-                        throw Exception(tr("No Loki versions available."));
+                        throw std::runtime_error(tr("No Loki versions available.").toStdString());
                     }
 
                     inst->getPackProfile()->setComponentVersion("org.unmojang.loki", recommended->descriptor());
-                } catch (const Exception& e) {
-                    const auto& message = e.cause() + "\n\n" + tr("Launch anyway?");
+                } catch (const std::exception& e) {
+                    const auto message = QString::fromUtf8(e.what()) + "\n\n" + tr("Launch anyway?");
                     auto result = QMessageBox::question(m_parentWidget, tr("Failed to install Loki"), message);
 
                     if (result == QMessageBox::No) {
@@ -536,26 +538,26 @@ void LaunchController::launchInstance()
                 try {
                     auto vlist = APPLICATION->metadataIndex()->get("moe.yushi.authlibinjector");
                     if (!vlist) {
-                        throw Exception(tr("No authlib-injector versions available."));
+                        throw std::runtime_error(tr("No authlib-injector versions available.").toStdString());
                     }
 
                     ProgressDialog loadDialog(m_parentWidget);
-                    loadDialog.setSkipButton(true, tr("Abort"));
+                    loadDialog.showSkipButton(tr("Abort"));
                     auto loadTask = vlist->getLoadTask();
                     loadDialog.execWithTask(loadTask.get());
 
                     if (!loadTask->wasSuccessful()) {
-                        throw Exception(tr("Failed to load authlib-injector versions."));
+                        throw std::runtime_error(tr("Failed to load authlib-injector versions.").toStdString());
                     }
 
                     auto recommended = vlist->getRecommended();
                     if (recommended == nullptr) {
-                        throw Exception(tr("No authlib-injector versions available."));
+                        throw std::runtime_error(tr("No authlib-injector versions available.").toStdString());
                     }
 
                     inst->getPackProfile()->setComponentVersion("moe.yushi.authlibinjector", recommended->descriptor());
-                } catch (const Exception& e) {
-                    const auto& message = e.cause() + "\n\n" + tr("Launch anyway?");
+                } catch (const std::exception& e) {
+                    const auto message = QString::fromUtf8(e.what()) + "\n\n" + tr("Launch anyway?");
                     auto result = QMessageBox::question(m_parentWidget, tr("Failed to install authlib-injector"), message);
 
                     if (result == QMessageBox::No) {
@@ -634,7 +636,7 @@ void LaunchController::readyForLaunch()
     }
     BaseProfiler* profilerInstance = m_profiler->createProfiler(m_launcher->instance(), this);
 
-    connect(profilerInstance, &BaseProfiler::readyToLaunch, [this](const QString& message) {
+    connect(profilerInstance, &BaseProfiler::readyToLaunch, this, [this](const QString& message) {
         QMessageBox msg(m_parentWidget);
         msg.setText(tr("The game launch is delayed until you press the "
                        "button. This is the right time to setup the profiler, as the "
@@ -642,11 +644,17 @@ void LaunchController::readyForLaunch()
                         .arg(message));
         msg.setWindowTitle(tr("Waiting."));
         msg.setIcon(QMessageBox::Information);
+        msg.setCheckBox(new QCheckBox(tr("Disable profiler on next launch"), &msg));
         msg.addButton(tr("&Launch"), QMessageBox::AcceptRole);
         msg.exec();
+
+        if (msg.checkBox()->isChecked()) {
+            m_launcher->instance()->settings()->set("Profiler", "");
+        }
+
         m_launcher->proceed();
     });
-    connect(profilerInstance, &BaseProfiler::abortLaunch, [this](const QString& message) {
+    connect(profilerInstance, &BaseProfiler::abortLaunch, this, [this](const QString& message) {
         QMessageBox msg;
         msg.setText(tr("Couldn't start the profiler: %1").arg(message));
         msg.setWindowTitle(tr("Error"));
@@ -676,7 +684,7 @@ void LaunchController::onFailed(QString reason)
 void LaunchController::onProgressRequested(Task* task) const
 {
     ProgressDialog progDialog(m_parentWidget);
-    progDialog.setSkipButton(true, tr("Abort"));
+    progDialog.showSkipButton();
     m_launcher->proceed();
     progDialog.execWithTask(task);
 }

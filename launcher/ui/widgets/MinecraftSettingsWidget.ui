@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>653</width>
-    <height>624</height>
+    <height>600</height>
    </rect>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
@@ -36,7 +36,7 @@
    <item>
     <widget class="QTabWidget" name="settingsTabs">
      <property name="currentIndex">
-      <number>2</number>
+      <number>0</number>
      </property>
      <widget class="QWidget" name="generalPage">
       <attribute name="title">
@@ -59,8 +59,8 @@
            <rect>
             <x>0</x>
             <y>0</y>
-            <width>550</width>
-            <height>1218</height>
+            <width>623</width>
+            <height>1352</height>
            </rect>
           </property>
           <layout class="QVBoxLayout" name="verticalLayout_5">
@@ -138,10 +138,10 @@
               <item row="3" column="0">
                <spacer name="verticalSpacer_3">
                 <property name="orientation">
-                 <enum>Qt::Orientation::Vertical</enum>
+                 <enum>Qt::Vertical</enum>
                 </property>
                 <property name="sizeType">
-                 <enum>QSizePolicy::Policy::Fixed</enum>
+                 <enum>QSizePolicy::Fixed</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -200,7 +200,7 @@
               <item row="2" column="5">
                <spacer name="horizontalSpacer">
                 <property name="orientation">
-                 <enum>Qt::Orientation::Horizontal</enum>
+                 <enum>Qt::Horizontal</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -275,10 +275,10 @@ It is most likely you will need to change the path - please refer to the mod's w
               <item>
                <spacer name="verticalSpacer_4">
                 <property name="orientation">
-                 <enum>Qt::Orientation::Vertical</enum>
+                 <enum>Qt::Vertical</enum>
                 </property>
                 <property name="sizeType">
-                 <enum>QSizePolicy::Policy::Fixed</enum>
+                 <enum>QSizePolicy::Fixed</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -346,6 +346,13 @@ It is most likely you will need to change the path - please refer to the mod's w
                </widget>
               </item>
               <item>
+               <widget class="QCheckBox" name="countGameTime">
+                <property name="text">
+                 <string>&amp;Count time playing this instance into total time played</string>
+                </property>
+               </widget>
+              </item>
+              <item>
                <widget class="QCheckBox" name="showGlobalGameTime">
                 <property name="text">
                  <string>Show the &amp;total time played across instances</string>
@@ -394,7 +401,7 @@ It is most likely you will need to change the path - please refer to the mod's w
               <item>
                <spacer name="horizontalSpacer_2">
                 <property name="orientation">
-                 <enum>Qt::Orientation::Horizontal</enum>
+                 <enum>Qt::Horizontal</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -456,7 +463,7 @@ It is most likely you will need to change the path - please refer to the mod's w
               <item row="0" column="2">
                <spacer name="horizontalSpacer_3">
                 <property name="orientation">
-                 <enum>Qt::Orientation::Horizontal</enum>
+                 <enum>Qt::Horizontal</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -555,9 +562,41 @@ It is most likely you will need to change the path - please refer to the mod's w
             </widget>
            </item>
            <item>
+            <widget class="QGroupBox" name="latestMCVersionGroupBox">
+             <property name="title">
+              <string>Always use the latest minecraft version</string>
+             </property>
+             <property name="checkable">
+              <bool>true</bool>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_9">
+              <item>
+               <widget class="QRadioButton" name="releaseRadioButton">
+                <property name="text">
+                 <string>Release</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">latestVersionModeGroup</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="QRadioButton" name="anyRadioButton">
+                <property name="text">
+                 <string>Any</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">latestVersionModeGroup</string>
+                </attribute>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
             <spacer name="verticalSpacer_2">
              <property name="orientation">
-              <enum>Qt::Orientation::Vertical</enum>
+              <enum>Qt::Vertical</enum>
              </property>
              <property name="sizeHint" stdset="0">
               <size>
@@ -588,8 +627,8 @@ It is most likely you will need to change the path - please refer to the mod's w
            <rect>
             <x>0</x>
             <y>0</y>
-            <width>68</width>
-            <height>16</height>
+            <width>623</width>
+            <height>484</height>
            </rect>
           </property>
          </widget>
@@ -612,8 +651,8 @@ It is most likely you will need to change the path - please refer to the mod's w
            <rect>
             <x>0</x>
             <y>0</y>
-            <width>623</width>
-            <height>508</height>
+            <width>609</width>
+            <height>499</height>
            </rect>
           </property>
           <layout class="QVBoxLayout" name="verticalLayout_7">
@@ -633,8 +672,9 @@ It is most likely you will need to change the path - please refer to the mod's w
              </property>
              <layout class="QFormLayout" name="formLayout_2">
               <property name="labelAlignment">
-               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+               <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
               </property>
+
               <item row="1" column="0" colspan="2">
                <widget class="QCheckBox" name="useNativeGLFWCheck">
                 <property name="text">
@@ -659,38 +699,32 @@ It is most likely you will need to change the path - please refer to the mod's w
                 </property>
                </widget>
               </item>
+
               <item row="4" column="0">
-               <widget class="QCheckBox" name="useNativeJemallocCheck">
-                <property name="text">
-                 <string>Use system installation of Jemalloc</string>
+               <spacer name="verticalSpacer_6">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
                 </property>
-               </widget>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>0</width>
+                  <height>6</height>
+                 </size>
+                </property>
+               </spacer>
               </item>
-              <item row="5" column="0">
-               <widget class="QLabel" name="labelJemallocPath">
-                <property name="text">
-                 <string>&amp;Jemalloc library path:</string>
-                </property>
-                <property name="buddy">
-                 <cstring>lineEditJemallocPath</cstring>
-                </property>
-               </widget>
-              </item>
-              <item row="5" column="1">
-               <widget class="QLineEdit" name="lineEditJemallocPath">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-               </widget>
-              </item>
-              <item row="7" column="0" colspan="2">
+
+              <item row="5" column="0" colspan="2">
                <widget class="QCheckBox" name="useNativeOpenALCheck">
                 <property name="text">
                  <string>Use system installation of OpenAL</string>
                 </property>
                </widget>
               </item>
-              <item row="8" column="0">
+              <item row="6" column="0">
                <widget class="QLabel" name="labelOpenALPath">
                 <property name="text">
                  <string>&amp;OpenAL library path:</string>
@@ -700,8 +734,50 @@ It is most likely you will need to change the path - please refer to the mod's w
                 </property>
                </widget>
               </item>
-              <item row="8" column="1">
+              <item row="6" column="1">
                <widget class="QLineEdit" name="lineEditOpenALPath">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+               </widget>
+              </item>
+
+              <item row="8" column="0">
+               <spacer name="verticalSpacer_7">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>0</width>
+                  <height>6</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+
+              <item row="9" column="0" colspan="2">
+               <widget class="QCheckBox" name="useNativeSDLCheck">
+                <property name="text">
+                 <string>Use system installation of SDL</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="0">
+               <widget class="QLabel" name="labelSDLPath">
+                <property name="text">
+                 <string>&amp;SDL library path:</string>
+                </property>
+                <property name="buddy">
+                 <cstring>lineEditSDLPath</cstring>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="1">
+               <widget class="QLineEdit" name="lineEditSDLPath">
                 <property name="enabled">
                  <bool>false</bool>
                 </property>
@@ -826,7 +902,7 @@ It is most likely you will need to change the path - please refer to the mod's w
            <item>
             <spacer name="verticalSpacer">
              <property name="orientation">
-              <enum>Qt::Orientation::Vertical</enum>
+              <enum>Qt::Vertical</enum>
              </property>
              <property name="sizeHint" stdset="0">
               <size>
@@ -956,7 +1032,9 @@ It is most likely you will need to change the path - please refer to the mod's w
   <tabstop>lineEditGLFWPath</tabstop>
   <tabstop>useNativeOpenALCheck</tabstop>
   <tabstop>lineEditOpenALPath</tabstop>
-  
+  <tabstop>useNativeSDLCheck</tabstop>
+  <tabstop>lineEditSDLPath</tabstop>
+
   <tabstop>enableFeralGamemodeCheck</tabstop>
   <tabstop>enableMangoHud</tabstop>
   <tabstop>useDiscreteGpuCheck</tabstop>
@@ -964,4 +1042,7 @@ It is most likely you will need to change the path - please refer to the mod's w
  </tabstops>
  <resources/>
  <connections/>
+ <buttongroups>
+  <buttongroup name="latestVersionModeGroup"/>
+ </buttongroups>
 </ui>
